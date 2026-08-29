@@ -213,4 +213,57 @@ class OTCApp(App):
             self.status.text = (
                 f"AI: "
                 f"{'READY' if data.get('model_ready') else 'WARM-UP'}"
-               
+                f" | Samples: "
+                f"{data.get('training_samples', 0)}"
+            )
+
+            lines = [
+
+                f"Accuracy: "
+                f"{stats.get('accuracy', 0)}%   "
+                f"W:{stats.get('wins', 0)} "
+                f"L:{stats.get('losses', 0)}",
+
+                f"Signals: "
+                f"{stats.get('signals', 0)}",
+
+                ""
+            ]
+
+            signals = data.get(
+                "signals",
+                {}
+            )
+
+            for pair, result in sorted(
+                signals.items(),
+                key=lambda item:
+                float(
+                    item[1].get(
+                        "probability",
+                        0
+                    )
+                ),
+                reverse=True
+            ):
+
+                lines.append(
+                    f"{pair}  "
+                    f"{result.get('signal', 'NO TRADE')}  "
+                    f"{result.get('probability', 0)}%"
+                )
+
+            self.body.text = "\n".join(
+                lines
+            )
+
+        except Exception as error:
+
+            self.body.text = (
+                f"Live state read error: "
+                f"{error}"
+            )
+
+
+if __name__ == "__main__":
+    OTCApp().run()
