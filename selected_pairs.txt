@@ -1,0 +1,10 @@
+ETHUSD_otc
+AVAUSD_otc
+AUDJPY_otc
+USDCAD_otc
+AXSUSD_otc
+ATOUSD_otc
+SOLUSD_otc
+BCHUSD_otc
+USDZAR_otc
+GBPCAD_otc

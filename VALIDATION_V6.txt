@@ -1,0 +1,22 @@
+OTC LIVE AI V6 VALIDATION
+==========================
+
+Changes validated:
+- Strict walk-forward training: an outcome from minute t is not eligible for model training until minute t+1 is closed.
+- Live engine now passes current_minute-60 as the training cutoff.
+- Duplicate raw ticks are removed by (timestamp, price) ordering.
+- Prediction remains NO TRADE until 240 valid historical outcomes exist.
+- No automatic broker orders.
+
+Current bundled-data result:
+- 62 OTC pairs
+- 2,294 directional samples
+- 156 filtered signals
+- 82 WIN / 74 LOSS
+- 52.56% accuracy
+
+Interpretation:
+The bundled history is only about 63 minutes per pair. This is NOT enough evidence for a high-accuracy claim. The system is ready for longer OTC history collection and strict out-of-sample validation.
+
+Important:
+No 90%/95% accuracy is claimed. Probability is model confidence, not a guaranteed win probability.

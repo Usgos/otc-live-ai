@@ -1,0 +1,14 @@
+OTC AI V4 WALK-FORWARD TEST
+Date: 2026-08-29
+Dataset: bundled all_otc_candles.jsonl
+Pairs: 62
+Samples: 2294
+Entry snapshot: approximately second 50 of each minute
+Filtered trades: 156
+Wins: 82
+Losses: 74
+Accuracy: 52.56%
+
+Interpretation: current history is too short to establish reliable live accuracy.
+No 90%/95% claim is made. The system is designed to keep collecting OTC data and
+re-evaluate performance with a larger unseen history.

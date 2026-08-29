@@ -1,0 +1,5 @@
+========== OTC AI V4 WALK-FORWARD TEST ==========
+Pairs: 62 Samples: 2294 Entry snapshot: ~50s; strict outcome availability
+Threshold probability: 58% (model probability gap >= 8 points)
+Trades=156 Wins=82 Losses=74 Accuracy=52.56% Skipped=2138
+NOTE: Current file has only ~63 minutes/pair; this validates the pipeline, not long-term profitability.
